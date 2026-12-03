@@ -434,9 +434,6 @@ footer a:hover{color:var(--pink-2)}
       <div class="f"><label for="nome">Nome completo</label><input id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name" required></div>
       <div class="f"><label for="cpf">CPF</label><input id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required></div>
       <div class="f"><label for="whats">WhatsApp</label><input id="whats" name="whats" placeholder="(91) 98888-7777" inputmode="tel" maxlength="15" autocomplete="tel" required></div>
-      <div class="f"><label>Seu celular é</label>
-        <div class="seg" id="os"><button type="button" data-v="Android">🤖 Android</button><button type="button" data-v="iPhone">🍎 iPhone</button></div>
-      </div>
       <div class="f"><label for="nasc">Data de nascimento</label><input id="nasc" name="nasc" type="date" required></div>
       <div class="row2">
         <div class="f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" placeholder="Sua cidade" list="cidades-pa" required></div>
@@ -777,8 +774,6 @@ $$(".reveal").forEach(el => io.observe(el));
 /* máscaras */
 $("#cpf").addEventListener("input", e => { let v = e.target.value.replace(/\D/g, "").slice(0, 11); v = v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2"); e.target.value = v; });
 $("#whats").addEventListener("input", e => { let v = e.target.value.replace(/\D/g, "").slice(0, 11); v = v.length > 6 ? `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}` : v.length > 2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v; e.target.value = v; });
-let os = "";
-$$("#os button").forEach(b => b.onclick = () => { $$("#os button").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); os = b.dataset.v; });
 
 const cpfOk = c => { c = c.replace(/\D/g, ""); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
   for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += c[i] * (t + 1 - i); if (((s * 10) % 11) % 10 != c[t]) return false; } return true; };
@@ -789,13 +784,12 @@ $("#cadForm").addEventListener("submit", e => {
   if (!v("nome") || v("nome").split(" ").length < 2) return err.textContent = "Informe seu nome completo.";
   if (!cpfOk(v("cpf"))) return err.textContent = "CPF inválido. Confira os números.";
   if (v("whats").replace(/\D/g, "").length < 10) return err.textContent = "Informe um WhatsApp válido com DDD.";
-  if (!os) return err.textContent = "Escolha se seu celular é Android ou iPhone.";
   if (!v("nasc")) return err.textContent = "Informe sua data de nascimento.";
   if (!v("cidade") || !v("bairro")) return err.textContent = "Informe sua cidade e bairro.";
   if (!$("#aceite").checked) return err.textContent = "Para continuar, aceite a Política de Privacidade.";
   err.textContent = "";
   const nasc = v("nasc").split("-").reverse().join("/");
-  const msg = `Olá, Liliane, vim através do site da Romance Favorita e gostaria de mais informações. 💖 Quero ser empreendedora Romance e Favorita.\n\n*Meu cadastro:*\nNome: ${v("nome")}\nCPF: ${v("cpf")}\nWhatsApp: ${v("whats")}\nCelular: ${os}\nNascimento: ${nasc}\nCidade: ${v("cidade")}\nBairro: ${v("bairro")}\nReceber novidades: ${$("#novidades").checked ? "Sim" : "Não"}\n\n✅ Interesse: Quero revender`;
+  const msg = `Olá, Liliane, vim através do site da Romance Favorita e gostaria de mais informações. 💖 Quero ser empreendedora Romance e Favorita.\n\n*Meu cadastro:*\nNome: ${v("nome")}\nCPF: ${v("cpf")}\nWhatsApp: ${v("whats")}\nNascimento: ${nasc}\nCidade: ${v("cidade")}\nBairro: ${v("bairro")}\nReceber novidades: ${$("#novidades").checked ? "Sim" : "Não"}\n\n✅ Interesse: Quero revender`;
   window.open(waLink(msg), "_blank");
 });
 
