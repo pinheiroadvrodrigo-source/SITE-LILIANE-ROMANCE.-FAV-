@@ -294,8 +294,34 @@ footer a:hover{color:var(--pink-2)}
 .soc a{display:flex;align-items:center;gap:10px;color:#e7e0e8;font-size:.9rem}
 .soc svg{width:20px;height:20px}
 .copy{border-top:1px solid #2e282f;padding-top:24px;text-align:center;font-size:.8rem;color:#8d858f}
-.maker{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:#1f1a20;border:1px solid #3a333b;border-radius:999px;padding:8px 8px 8px 16px;font-size:.8rem;color:#cfc7d1}
-.maker a{background:var(--pink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.maker{position:relative;overflow:hidden;margin-top:18px;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;background:linear-gradient(90deg,#1f1a20,#2c1424,#1f1a20);background-size:200% 100%;border:1px solid rgba(255,210,122,.45);border-radius:999px;padding:8px 8px 8px 16px;font-size:.8rem;color:#e7dfe8;animation:mkBg 5s linear infinite,mkGlow 2.4s ease-in-out infinite}
+.maker:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:mkShine 3.2s ease-in-out infinite}
+.maker .rk{display:inline-block;animation:rkBob 1.6s ease-in-out infinite}
+.maker a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--wa);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;animation:blink 1.6s ease-in-out infinite}
+.maker a svg{width:15px;height:15px}
+@keyframes mkBg{to{background-position:-200% 0}}
+@keyframes mkGlow{50%{box-shadow:0 0 22px rgba(255,190,80,.35)}}
+@keyframes mkShine{0%,40%{left:-60%}100%{left:130%}}
+@keyframes rkBob{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(2px,-4px) rotate(8deg)}}
+/* pop-up de saída */
+.exit{position:fixed;inset:0;z-index:99;display:none;place-items:center;padding:16px;background:rgba(10,5,10,.7);backdrop-filter:blur(3px)}
+.exit.open{display:grid;animation:fadeIn .35s ease both}
+.exit .card2{position:relative;width:min(400px,100%);background:radial-gradient(500px 260px at 50% -20%,#4a1232,#141114 70%);color:#fff;border:1.5px solid rgba(255,210,122,.55);border-radius:24px;padding:46px 26px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 40px rgba(233,30,140,.3);animation:popIn .7s cubic-bezier(.18,1.4,.4,1) both}
+.exit .rocket{position:absolute;top:-38px;left:50%;margin-left:-38px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:linear-gradient(135deg,var(--pink),#ffb347);box-shadow:0 10px 30px rgba(233,30,140,.6);animation:rocketIn 1s .2s cubic-bezier(.2,1.3,.4,1) both,rkBob 1.8s 1.2s ease-in-out infinite}
+.exit h3{font-size:1.6rem;margin:6px 0 8px}
+.exit h3 span{background:linear-gradient(90deg,var(--pink-2),#ffd27a,var(--pink-2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
+.exit p{color:#d9d0db;font-size:.92rem;margin-bottom:6px}
+.exit .who{font-weight:700;color:#fff;margin:10px 0 2px}
+.exit .num{font-size:1.15rem;font-weight:800;color:#ffd27a;letter-spacing:.02em;margin-bottom:18px}
+.exit .btn-wa{width:100%;animation:blink 1.6s ease-in-out infinite}
+.exit .x2{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;font-size:1.5rem;color:#cbbfcc}
+.exit .x2:hover{background:rgba(255,255,255,.1)}
+.exit .no{margin-top:12px;font-size:.78rem;color:#a99fab;text-decoration:underline}
+.exit .spark{position:absolute;pointer-events:none;font-size:14px;animation:spark 1.4s ease-out both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.6) translateY(40px)}}
+@keyframes rocketIn{from{opacity:0;transform:translateY(120px) scale(.4) rotate(-30deg)}}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr}}
 
 /* flutuantes */
@@ -616,7 +642,7 @@ footer a:hover{color:var(--pink-2)}
     </div>
     <div class="copy">
       © <span id="ano">2026</span> Liliane Macedo · Distribuidora Autorizada Romance &amp; Favorita. Todos os direitos reservados.<br>
-      <span class="maker">🚀 Quer um site como este? Criador: Rodrigo Pinheiro <a href="#" id="maker">Quero!</a></span>
+      <span class="maker"><span class="rk">🚀</span> Quer um site como este? Criador: <b>Rodrigo Pinheiro</b> <a href="#" id="maker" class="js-maker"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Quero!</a></span>
     </div>
   </div>
 </footer>
@@ -641,6 +667,20 @@ footer a:hover{color:var(--pink-2)}
 
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><button class="lx" aria-label="Fechar">×</button><button class="lp" aria-label="Anterior">‹</button><div><img id="lbImg" alt=""><p id="lbCap"></p></div><button class="ln" aria-label="Próxima">›</button></div>
 
+<!-- Pop-up de saída -->
+<div class="exit" id="exitPop" role="dialog" aria-label="Quer um site como este?">
+  <div class="card2" id="exitCard">
+    <button class="x2" id="exitX" aria-label="Fechar">×</button>
+    <div class="rocket">🚀</div>
+    <h3>Quer um site <span>como este?</span></h3>
+    <p>Site profissional, com chatbot de atendimento, cadastro pelo WhatsApp e tudo pronto para vender.</p>
+    <p class="who">Criador: Rodrigo Pinheiro</p>
+    <p class="num" id="exitNum"></p>
+    <a href="#" class="btn btn-wa js-maker"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+    <button class="no" id="exitNo">Agora não</button>
+  </div>
+</div>
+
 <!-- Política de privacidade -->
 <div class="modal" id="privModal" role="dialog" aria-label="Política de Privacidade">
   <div class="box">
@@ -664,7 +704,7 @@ const CONFIG = {
   whatsappTexto: "Olá, Liliane, vim através do site da Romance Favorita e gostaria de mais informações.",
   grupo: "https://chat.whatsapp.com/Dg1qxiffR24KmXtp4IrK3f",
   instagram: "",                              // ex.: "https://www.instagram.com/usuario" (vazio = esconde)
-  criadorWhats: "5591991198584",
+  criadorWhats: "5591991198585",
   // Vídeos: cole links do YouTube (ex.: "https://youtu.be/XXXX" ou Shorts) ou de arquivos .mp4.
   // Enquanto estiver vazio, aparece uma apresentação animada com as fotos da equipe.
   videos: [],
@@ -680,8 +720,43 @@ $$(".js-wa").forEach(a => { a.href = waLink(); a.target = "_blank"; a.rel = "noo
 $$(".js-group").forEach(a => { a.href = CONFIG.grupo; a.target = "_blank"; a.rel = "noopener"; });
 $$(".js-phone").forEach(s => s.textContent = fmtPhone(CONFIG.whatsapp));
 $$(".js-insta").forEach(a => CONFIG.instagram ? a.href = CONFIG.instagram : a.remove());
-$("#maker").href = `https://api.whatsapp.com/send?phone=${CONFIG.criadorWhats}&text=${encodeURIComponent("Olá Rodrigo, tudo bem? Vi o site da consultora Liliane e quero um site como esse para o meu negócio. Pode me passar um orçamento?")}`;
-$("#maker").target = "_blank";
+const makerUrl = `https://api.whatsapp.com/send?phone=${CONFIG.criadorWhats}&text=${encodeURIComponent("Olá Rodrigo, tudo bem? Vi o site da consultora Liliane e quero um site como esse para o meu negócio. Pode me passar um orçamento?")}`;
+$$(".js-maker").forEach(a => { a.href = makerUrl; a.target = "_blank"; a.rel = "noopener"; });
+$("#exitNum").textContent = fmtPhone(CONFIG.criadorWhats);
+
+/* pop-up de saída: aparece quando a pessoa vai sair do site (uma vez por visita) */
+(() => {
+  const pop = $("#exitPop"); let shown = false;
+  try { shown = sessionStorage.getItem("exitPop") === "1"; } catch (_) {}
+  const ready = Date.now() + 4000;
+  const open = () => {
+    if (shown || Date.now() < ready || $("#chat").classList.contains("open")) return false;
+    shown = true; try { sessionStorage.setItem("exitPop", "1"); } catch (_) {}
+    pop.classList.add("open");
+    const card = $("#exitCard");
+    for (let i = 0; i < 18; i++) { const e = document.createElement("span"); e.className = "spark"; e.textContent = ["✦", "♥", "★"][i % 3];
+      const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120;
+      e.style.cssText = `left:50%;top:0;color:${i % 2 ? "#ffd27a" : "#ff4fae"};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;animation-delay:${.3 + Math.random() * .4}s`;
+      card.appendChild(e); setTimeout(() => e.remove(), 2400); }
+    return true;
+  };
+  const close = () => pop.classList.remove("open");
+  $("#exitX").onclick = close; $("#exitNo").onclick = close;
+  pop.onclick = e => { if (e.target === pop) close(); };
+  $$(".exit .js-maker").forEach(a => a.addEventListener("click", close));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  // computador: mouse saindo pelo topo da janela
+  document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 5) open(); });
+  // celular: botão voltar
+  if (!shown && history.pushState) {
+    try { history.pushState({ exitGuard: 1 }, ""); } catch (_) {}
+    addEventListener("popstate", () => { if (!open()) history.back(); });
+  }
+  // celular: rolagem rápida para cima (gesto de quem vai sair)
+  let lastY = scrollY, lastT = Date.now();
+  addEventListener("scroll", () => { const y = scrollY, t = Date.now(), v = (lastY - y) / Math.max(1, t - lastT);
+    if (matchMedia("(hover:none)").matches && v > 2.5 && y < 1200 && lastY > 1500) open(); lastY = y; lastT = t; }, { passive: true });
+})();
 $("#ano").textContent = new Date().getFullYear();
 
 /* relógio (Belém = UTC-3) */
