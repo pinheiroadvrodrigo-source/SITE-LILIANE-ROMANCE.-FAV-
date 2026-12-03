@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.consultoralilianeromance.com.br/sitemap.xml
+Sitemap: https://consultoralilianeromance.com.br/sitemap.xml
